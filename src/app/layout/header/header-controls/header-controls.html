@@ -1,0 +1,27 @@
+<div class="header-controls">
+  <app-select
+    [options]="patternOptions"
+    [value]="activePattern()"
+    [disabled]="isLoading()"
+    (valueChange)="onPatternChange($event)"
+  />
+
+  <app-divider />
+
+  <app-button variant="full" [disabled]="isLoading()" (click)="onToggle()">
+    {{ toggleButtonText() }}
+  </app-button>
+
+  <app-button variant="outline" [disabled]="isLoading() || !gameStarted()" (click)="onReset()">
+    Reset
+  </app-button>
+
+  <app-divider />
+
+  <button
+    class="header-controls__icon-button"
+    [aria-label]="SETTINGS_BUTTON_LABEL"
+    [disabled]="isLoading()"
+    (click)="onOpenSettingsModal()"
+  ></button>
+</div>
