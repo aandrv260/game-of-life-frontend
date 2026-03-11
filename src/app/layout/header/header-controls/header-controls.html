@@ -23,5 +23,9 @@
     [aria-label]="SETTINGS_BUTTON_LABEL"
     [disabled]="isLoading()"
     (click)="onOpenSettingsModal()"
-  ></button>
+  >
+    <app-settings-icon />
+  </button>
 </div>
+
+<app-settings />

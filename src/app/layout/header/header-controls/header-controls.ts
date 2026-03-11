@@ -6,12 +6,14 @@ import { BoardService } from '../../../game/services/board/board-service';
 import { HEADER_SETTINGS_BUTTON_LABEL } from './header-controls.utils';
 import { SettingsService } from '../../../settings/services/settings-service';
 import { PATTERNS, PatternId } from '../../../game/models/patterns';
+import { SettingsIcon } from '../../../settings/components/settings-icon/settings-icon';
+import { Settings } from '../../../settings/components/settings/settings';
 
 @Component({
   selector: 'app-header-controls',
   templateUrl: './header-controls.html',
   styleUrl: './header-controls.scss',
-  imports: [Divider, Button, Select],
+  imports: [Divider, Button, Select, SettingsIcon, Settings],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderControls {

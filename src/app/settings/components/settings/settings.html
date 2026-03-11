@@ -1,0 +1,56 @@
+<app-modal
+  heading="Settings"
+  modalWidth="28rem"
+  [open]="settingsModalOpen()"
+  (close)="onCloseModal()"
+>
+  <form class="settings" [formGroup]="settingsForm.group" (ngSubmit)="onApply()">
+    <div class="settings__groups">
+      <app-settings-group title="Timing">
+        <app-input
+          inputId="speed"
+          label="Speed (ms)"
+          type="number"
+          placeholder="200"
+          hint="Lower values = faster simulation"
+          [min]="10"
+          [max]="500"
+          style="grid-column: span 2"
+          [errorMessage]="settingsForm.getErrorMessage('speed')"
+          formControlName="speed"
+        />
+      </app-settings-group>
+
+      <app-settings-group title="Grid size">
+        <app-input
+          inputId="rows"
+          label="Rows"
+          type="number"
+          placeholder="How many rows?"
+          hint="Applying will reset the current game"
+          [min]="40"
+          [max]="200"
+          [errorMessage]="settingsForm.getErrorMessage('rows')"
+          formControlName="rows"
+        />
+
+        <app-input
+          inputId="cols"
+          label="Columns"
+          type="number"
+          placeholder="How many columns"
+          [min]="40"
+          [max]="200"
+          [errorMessage]="settingsForm.getErrorMessage('cols')"
+          formControlName="cols"
+        />
+      </app-settings-group>
+    </div>
+
+    <app-modal-actions
+      [primaryText]="loading() ? 'Loading...' : 'Apply & Reset'"
+      primaryType="submit"
+      [primaryDisabled]="settingsForm.isFormInvalid() || loading()"
+    />
+  </form>
+</app-modal>

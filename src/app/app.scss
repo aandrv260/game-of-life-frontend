@@ -1,0 +1,13 @@
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2.4rem;
+
+  p {
+    color: #ff8a8a;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+  }
+}

@@ -1,0 +1,11 @@
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+
+  &__groups > *:not(:last-child) {
+    display: block;
+    margin-bottom: 2rem;
+  }
+}
