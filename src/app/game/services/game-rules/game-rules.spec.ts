@@ -1,6 +1,6 @@
-import { expectGridCellsToHaveValidValues, getAliveCellsCount } from '../../../test-utils/grid';
+import { expectGridCellsToHaveValidValues, getAliveCellsCount } from '../../../../test-utils/grid';
 import { TestBed } from '@angular/core/testing';
-import { Cell, Grid } from '../models/game-rules.models';
+import { Cell, Grid } from '../../models/game-rules.models';
 import { GameRulesService } from './game-rules';
 
 // Those are helper functions so I can easily assert the exact state of the cells

@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Cell, Grid } from '../models/game-rules.models';
-import { PatternId } from '../models/patterns';
-import { createArray } from '../../shared/utils/data.utils';
-import { PATTERN_STRATEGIES } from '../patterns/pattern-strategies';
+import { Cell, Grid } from '../../models/game-rules.models';
+import { PatternId } from '../../models/patterns';
+import { createArray } from '../../../shared/utils/data.utils';
+import { PATTERN_STRATEGIES } from '../../patterns/pattern-strategies';
 
 // A global singleton defining the rules of the game. Must be pure and testable without any mocks as it's pure business (or game) logic without any external dependencies. This the game rules can be controlled from one place and not be coupled to UI as they by themselves have nothing to do with the UI.
 @Injectable({ providedIn: 'root' })
