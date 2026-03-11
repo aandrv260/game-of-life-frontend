@@ -1,0 +1,7 @@
+<div class="select-field">
+  <select class="select-field__select" [(ngModel)]="value" [disabled]="disabled()">
+    @for (option of options(); track option.value) {
+      <option [value]="option.value">{{ option.label }}</option>
+    }
+  </select>
+</div>

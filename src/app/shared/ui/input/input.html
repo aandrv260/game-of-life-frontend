@@ -1,0 +1,27 @@
+<div class="input-field">
+  @if (label(); as label) {
+    <label class="input-field__label" [for]="inputId()">{{ label }}</label>
+  }
+
+  <input
+    class="input-field__input"
+    [class.input-field__input--error]="hasError()"
+    [id]="inputId()"
+    [type]="type()"
+    [placeholder]="placeholder()"
+    [attr.min]="min()"
+    [attr.max]="max()"
+    [value]="value"
+    [disabled]="disabled"
+    (input)="onValueInput($event)"
+    (blur)="onInputBlur()"
+  />
+
+  @if (hasError()) {
+    <p class="input-field__additional-text input-field__additional-text--error">
+      {{ errorMessage() }}
+    </p>
+  } @else if (hint(); as hint) {
+    <p class="input-field__additional-text input-field__additional-text--hint">{{ hint }}</p>
+  }
+</div>
