@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { of, firstValueFrom } from 'rxjs';
 import { vi } from 'vitest';
 import { GuestApiClient } from '../api-clients/guest-api-client';
-import { Guest } from '../domain/Guest';
+import { Guest } from '../models/Guest';
 import { BrowserStorage } from './browser-storage';
 import { GuestService } from './guest-service';
 
@@ -86,15 +86,15 @@ describe('GuestService', () => {
     expect(result).toEqual(existingGuest);
   });
 
-  test('setSettings() throws correctly when guest is not initialized', () => {
+  test('setSettings() emits error correctly when guest is not initialized', async () => {
     // Arrange
     const payload = { settings: { rows: 10, cols: 10, speed: 100 } };
-
-    // Act
-    const callSetSettings = () => service.setSettings(payload.settings);
+    const setSettings = () => firstValueFrom(service.setSettings(payload.settings));
 
     // Assert
-    expect(callSetSettings).toThrowError('Guest does not exist! Cannot update settings!');
+    await expect(setSettings()).rejects.toThrowError(
+      'Guest does not exist! Cannot update settings!',
+    );
   });
 
   test('setSettings() saves settings and updates guest state correctly', async () => {

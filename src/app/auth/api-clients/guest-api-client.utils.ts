@@ -1,6 +1,6 @@
 import { map, OperatorFunction } from 'rxjs';
 import { GuestResponse } from './guest-api-client.types';
-import { Guest } from '../domain/Guest';
+import { Guest } from '../models/Guest';
 import { environment } from '../../../environments/environment';
 
 export const API_URL = `${environment.API_URL}/guests`;

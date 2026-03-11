@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { GuestApiClient } from '../api-clients/guest-api-client';
-import { Guest, GuestSettings } from '../domain/Guest';
+import { Guest, GuestSettings } from '../models/Guest';
 import { Observable, of, switchMap, tap, throwError } from 'rxjs';
 import { BrowserStorage } from './browser-storage';
 import { GUST_ID_STORAGE_KEY } from './guest-service.utils';

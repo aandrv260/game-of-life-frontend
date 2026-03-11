@@ -1,4 +1,4 @@
-import { Guest } from '../app/auth/domain/Guest';
+import { Guest } from '../app/auth/models/Guest';
 
 export const createGuest = (id = 'some-guest-for-testing-1'): Guest => ({
   id,
