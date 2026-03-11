@@ -4,10 +4,11 @@ import { BoardService } from './game/services/board/board-service';
 import { Loader } from './shared/ui/loader/loader';
 import { catchError, finalize, of } from 'rxjs';
 import { GuestService } from './auth/services/guest-service';
+import { GridComponent } from './game/components/grid/grid';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Loader],
+  imports: [Header, Loader, GridComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })

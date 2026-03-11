@@ -1,0 +1,23 @@
+<div
+  class="board-grid"
+  [class.game-running]="isGameRunning()"
+  [style.grid-template-columns]="'repeat(' + columns() + ', 1fr)'"
+  role="grid"
+  aria-label="Game of Life grid"
+  [attr.aria-rowcount]="grid().length"
+  [attr.aria-colcount]="columns()"
+>
+  @for (row of grid(); track rowIndex; let rowIndex = $index) {
+    @for (cell of row; track colIndex; let colIndex = $index) {
+      <div
+        class="cell"
+        [class.alive]="cell === 1"
+        role="gridcell"
+        [attr.aria-rowindex]="rowIndex + 1"
+        [attr.aria-colindex]="colIndex + 1"
+        (mousedown)="dragger.onCellMouseDown(rowIndex, colIndex, $event)"
+        (mouseenter)="dragger.onCellMouseEnter(rowIndex, colIndex)"
+      ></div>
+    }
+  }
+</div>

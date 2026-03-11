@@ -1,0 +1,19 @@
+.board-grid {
+  display: grid;
+  gap: 1.5px;
+  user-select: none;
+  cursor: pointer;
+
+  .cell {
+    aspect-ratio: 1;
+    background-color: var(--bg-elevated);
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    &.alive {
+      background-color: var(--accent);
+    }
+  }
+}
