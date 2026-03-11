@@ -1,0 +1,22 @@
+@if (open()) {
+  <div class="modal-overlay" role="dialog" aria-modal (click)="closable() && onClose()">
+    <div class="modal" [style.width]="modalWidth()" (click)="$event.stopPropagation()">
+      <div class="modal__header">
+        @if (heading(); as heading) {
+          <h2 class="modal__heading">{{ heading }}</h2>
+        }
+
+        @if (closable()) {
+          <button class="modal__close-btn" type="button" (click)="onClose()">
+            <app-close-icon />
+            <span class="sr-only">{{ closeModalLabel() }}</span>
+          </button>
+        }
+      </div>
+
+      <div class="modal__content">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+}

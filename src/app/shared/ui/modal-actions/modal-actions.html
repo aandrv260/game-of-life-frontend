@@ -1,0 +1,16 @@
+<div class="modal-actions">
+  @if (secondaryText(); as label) {
+    <app-button variant="outline" buttonType="button" (click)="secondaryEmitter.emit()">
+      {{ label }}
+    </app-button>
+  }
+
+  <app-button
+    variant="full"
+    [disabled]="primaryDisabled()"
+    [buttonType]="primaryType()"
+    (click)="primaryEmitter.emit()"
+  >
+    {{ primaryText() }}
+  </app-button>
+</div>

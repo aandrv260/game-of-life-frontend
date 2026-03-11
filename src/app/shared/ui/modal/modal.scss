@@ -1,0 +1,35 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  min-width: 25rem;
+  max-width: 90vw;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  &__close-btn {
+    color: var(--text-primary);
+    margin-inline-start: auto;
+  }
+
+  &__content {
+    padding: 1.2rem;
+  }
+}

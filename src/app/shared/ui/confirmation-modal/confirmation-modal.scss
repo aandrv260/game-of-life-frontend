@@ -1,0 +1,14 @@
+.confirmation-modal {
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  &__message {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+  }
+}

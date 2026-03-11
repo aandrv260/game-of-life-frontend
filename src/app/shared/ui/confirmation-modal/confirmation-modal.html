@@ -1,0 +1,21 @@
+<app-modal
+  [heading]="heading()"
+  [closeModalLabel]="closeModalLabel()"
+  [modalWidth]="modalWidth()"
+  [closable]="closable()"
+  [open]="open()"
+  (close)="onClose()"
+>
+  <div class="confirmation-modal__body">
+    <div class="confirmation-modal__message">
+      <ng-content />
+    </div>
+
+    <app-modal-actions
+      [primaryText]="primaryText()"
+      [secondaryText]="secondaryText()"
+      (primary)="onPrimary()"
+      (secondary)="onSecondary()"
+    />
+  </div>
+</app-modal>
