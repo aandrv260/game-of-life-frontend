@@ -34,6 +34,13 @@ export class BoardService {
   private _generations = signal(0);
   public readonly generations = this._generations.asReadonly();
 
+  private _errorMessage = signal<string | null>(null);
+  public readonly errorMessage = this._errorMessage.asReadonly();
+
+  public setErrorMessage(errorMessage: string): void {
+    this._errorMessage.set(errorMessage);
+  }
+
   public start(): void {
     if (this._isRunning()) {
       return;

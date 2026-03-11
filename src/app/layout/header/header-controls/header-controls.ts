@@ -19,7 +19,9 @@ import { Settings } from '../../../settings/components/settings/settings';
 export class HeaderControls {
   private boardService = inject(BoardService);
   private settingsService = inject(SettingsService);
-  public isLoading = this.boardService.isLoading;
+  public controlsDisabled = computed<boolean>(() =>
+    Boolean(this.boardService.isLoading() || this.boardService.errorMessage()),
+  );
   public isGameRunning = this.boardService.isRunning;
   public gameStarted = this.boardService.gameStarted;
   public generations = this.boardService.generations;
