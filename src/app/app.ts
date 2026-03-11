@@ -5,6 +5,7 @@ import { Loader } from './shared/ui/loader/loader';
 import { catchError, finalize, throwError } from 'rxjs';
 import { GuestService } from './auth/services/guest-service';
 import { GridComponent } from './game/components/grid/grid';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-root',
@@ -20,13 +21,14 @@ export class App implements OnInit {
 
   public ngOnInit(): void {
     this.boardService.setLoading(true);
+    this.boardService.setErrorMessage(null);
 
     this.guestService
       .init()
       .pipe(
         catchError((error) => {
-          this.boardService.setErrorMessage(error?.message ?? 'An unknown error occurred!');
-          return throwError(() => error); // Prevent a subscription and the game from being started.
+          this.boardService.setErrorMessage(error?.error?.message ?? 'An unknown error occurred!');
+          return throwError(() => error);
         }),
         finalize(() => this.boardService.setLoading(false)),
       )

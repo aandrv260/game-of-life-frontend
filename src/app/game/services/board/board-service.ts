@@ -37,7 +37,7 @@ export class BoardService {
   private _errorMessage = signal<string | null>(null);
   public readonly errorMessage = this._errorMessage.asReadonly();
 
-  public setErrorMessage(errorMessage: string): void {
+  public setErrorMessage(errorMessage: string | null): void {
     this._errorMessage.set(errorMessage);
   }
 
